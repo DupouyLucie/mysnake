@@ -7,7 +7,9 @@ from random import randint
 import pygame as pg
 
 pg.init()
-screen = pg.display.set_mode((400, 300))
+cube=20
+nb_cube=30
+screen = pg.display.set_mode((cube*nb_cube, cube*nb_cube))
 clock = pg.time.Clock()
 
 # on rajoute une condition à la boucle: si on la passe à False le programme s'arrête
@@ -29,14 +31,19 @@ while running:
             if event.key == pg.K_q:
                 running = False
 
-    # xxx ici c'est discutable, car si on tape 'q'
-    # on va quand même changer de couleur avant de sortir...
+    x, y = 0, 0
+    v=0  # les coordonnées du coin du rectangle (en pixels)
+    for py in range(nb_cube):
+        y=cube*py
+        x=(py%2)*cube
+        for px in range(nb_cube//2):
+            width, height = cube, cube     # largeur et hauteur du rectangle, toujours en pixels
+            rect = pg.Rect(x, y, width, height) #on crée un objet rect
+            color = (255, 255, 255)  #couleur de remplissage
+            pg.draw.rect(screen, color, rect) # on le dessine dans l'écran virtuel
+            x+=2*cube
 
-    random_color = (randint(0, 255), randint(0, 255), randint(0, 255))
-    screen.fill(random_color)
     pg.display.update()
-
-
 # Enfin on rajoute un appel à pg.quit()
 # Cet appel va permettre à Pygame de "bien s'éteindre" et éviter des bugs sous Windows
 pg.quit()
